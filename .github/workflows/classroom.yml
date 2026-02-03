@@ -1,0 +1,68 @@
+name: Autograding Tests
+'on':
+- push
+- repository_dispatch
+permissions:
+  checks: write
+  actions: read
+  contents: read
+jobs:
+  run-autograding-tests:
+    runs-on: ubuntu-latest
+    if: github.actor != 'github-classroom[bot]'
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+    
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '18'
+    
+    # Cachear node_modules
+    - name: Cache node_modules
+      uses: actions/cache@v4
+      with:
+        path: node_modules
+        key: ${{ runner.os }}-node-${{ hashFiles('package-lock.json') }}
+        restore-keys: |
+          ${{ runner.os }}-node-
+    
+    - name: Ejercicio 4 - Selectores de Atributo
+      id: ejercicio-4
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: Ejercicio 4 - Selectores de Atributo
+        setup-command: npm install
+        command: npm test -- --testPathPattern="4-selectores-atributo.test.js"
+        timeout: 10
+        max-score: 33
+    
+    - name: Ejercicio 5 - Pseudoclases y Pseudoelementos
+      id: ejercicio-5
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: Ejercicio 5 - Pseudoclases y Pseudoelementos
+        setup-command: ''
+        command: npm test -- --testPathPattern="5-pseudos.test.js"
+        timeout: 10
+        max-score: 33
+    
+    - name: Ejercicio 6 - Combinadores CSS
+      id: ejercicio-6
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: Ejercicio 6 - Combinadores CSS
+        setup-command: ''
+        command: npm test -- --testPathPattern="6-combinadores.test.js"
+        timeout: 10
+        max-score: 34
+    
+    - name: Autograding Reporter
+      uses: classroom-resources/autograding-grading-reporter@v1
+      env:
+        EJERCICIO-4_RESULTS: "${{steps.ejercicio-4.outputs.result}}"
+        EJERCICIO-5_RESULTS: "${{steps.ejercicio-5.outputs.result}}"
+        EJERCICIO-6_RESULTS: "${{steps.ejercicio-6.outputs.result}}"
+      with:
+        runners: ejercicio-4,ejercicio-5,ejercicio-6
