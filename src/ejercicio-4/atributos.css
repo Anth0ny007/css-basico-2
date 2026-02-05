@@ -1,0 +1,58 @@
+[type]{
+    border: 1px solid #ccc;
+}
+
+[type="text"]{
+    background-color: yellow;
+}
+
+[type="email"]{
+    background-color: blue;
+}
+
+[type="password"]{
+    background-color: pink;
+}
+
+[type="submit"]{
+    background-color: green;
+    cursor: pointer;
+}
+
+[href^="https"]{
+    color: green;
+    font-weight: bold;
+}
+
+[href^="mailto"]{
+    color: orange;
+    text-decoration: underline;
+}
+
+[href^="#"]{
+    color: purple;
+    font-style: italic;
+}
+
+[src$=".jpg"]{
+    border: 3px solid gold;
+}
+
+[src$=".png"]{
+    border: 3px solid silver;
+}
+
+[data-color="rojo"]{
+    color: red;
+    font-size: 18px;
+}
+
+[data-color="azul"]{
+    color: blue;
+    font-size: 18px;
+}
+
+[data-tipo*="especial"]{
+    background-color: yellow;
+    padding: 10px;
+}

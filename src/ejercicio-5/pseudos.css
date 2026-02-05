@@ -1,0 +1,87 @@
+nav a {
+  padding: 10px;
+  text-decoration: none;
+  color: #333;
+}
+
+nav a:hover {
+  background-color: #333;
+  color: white;
+}
+
+nav a:active {
+  transform: scale(0.95);
+}
+
+nav a:visited {
+  color: purple;
+}
+
+input:focus {
+  outline: none;
+  border: 2px solid blue;
+  box-shadow: 0 0 5px blue;
+}
+
+button:hover {
+  background-color: #ddd;
+}
+
+button:active {
+  transform: scale(0.95);
+}
+
+ul li:first-child {
+  background-color: #cce5ff;
+}
+
+ul li:last-child {
+  background-color: #ffcce5;
+}
+
+ul li:nth-child(odd) {
+  background-color: #f2f2f2;
+}
+
+ul li:nth-child(even) {
+  background-color: #e0e0e0;
+}
+
+article:not(:first-child) {
+  margin-top: 20px;
+}
+
+p::first-line {
+  font-weight: bold;
+}
+
+p::first-letter {
+  font-size: 2em;
+  color: red;
+}
+
+article::before {
+  content: "Presentacion ";
+}
+
+article h2::after {
+  content: " Titulo";
+}
+
+ul li::before {
+  content: "** ";
+}
+
+ul li:hover::before {
+  content: "---";
+}
+
+input:focus::placeholder {
+  color: blue;
+  font-style: italic;
+}
+
+nav a:not(:last-child)::after {
+  content: " | ";
+  color: #999;
+}
